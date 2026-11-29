@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Извлечённые пользовательские стили */
+.font-display{font-family:'Unbounded',sans-serif}
+        @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body { margin: 0; padding: 0; overflow-x: clip; }
+@media (min-width: 1280px) {
+  :is(
+    .container,
+    .max-w-5xl,
+    .max-w-6xl,
+    .max-w-7xl,
+    .max-w-screen-lg,
+    .max-w-screen-xl,
+    .max-w-screen-2xl,
+    [class*="max-w-[960px]"],
+    [class*="max-w-[10"],
+    [class*="max-w-[11"],
+    [class*="max-w-[12"],
+    [class*="max-w-[13"],
+    [class*="max-w-[14"],
+    [class*="max-w-[15"]
+  ):not(p):not(span):not(h1):not(h2):not(h3):not(h4):not(blockquote):not(form):not(aside):not(dialog):not(.fixed:not(header):not(nav)):not(.fixed:not(header):not(nav) *):not([role="dialog"]):not([role="dialog"] *):not([aria-modal="true"]):not([aria-modal="true"] *) {
+    max-width: min(94vw, 2200px) !important;
+    width: 100% !important;
+  }
+}
+@keyframes miffTopDownEnter {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.miff-topdown-enter {
+  animation: miffTopDownEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+
+html,
+  body,
+  [data-miff-ag-primary-scroller="1"] {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  [data-miff-ag-primary-scroller="1"]::-webkit-scrollbar {
+    width: 0px !important;
+    height: 0px !important;
+    display: none !important;
+    background: transparent !important;
+  }
+
+  /* Clean fallback for any small nested scrollboxes (dropdowns, tables, modals) */
+  *:not(html):not(body):not([data-miff-ag-primary-scroller="1"])::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+    background: transparent;
+  }
+  *:not(html):not(body)::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  *:not(html):not(body)::-webkit-scrollbar-track,
+  *:not(html):not(body)::-webkit-scrollbar-corner {
+    background: transparent !important;
+  }
+  *:not(html):not(body)::-webkit-scrollbar-thumb {
+    background: rgba(142, 146, 158, 0.34);
+    border-radius: 9999px;
+  }
+  *:not(html):not(body)::-webkit-scrollbar-thumb:hover {
+    background: rgba(154, 158, 170, 0.56);
+  }
+
+  #miff-ag-overlay-scrollbar {
+    position: fixed !important;
+    top: 4px !important;
+    right: 0 !important;
+    bottom: 4px !important;
+    width: 16px !important;
+    z-index: 2147483646 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    opacity: 0;
+    transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #miff-ag-overlay-scrollbar.is-scrollable {
+    opacity: 0.78;
+  }
+
+  #miff-ag-overlay-scrollbar.is-scrollable.is-scrolling,
+  #miff-ag-overlay-scrollbar.is-scrollable.is-expanded,
+  #miff-ag-overlay-scrollbar.is-scrollable.is-dragging {
+    opacity: 1;
+  }
+
+  html[data-miff-viewport="mobile"] #miff-ag-overlay-scrollbar,
+  html[data-miff-viewport="tablet"] #miff-ag-overlay-scrollbar {
+    display: none !important;
+  }
+
+  @media (pointer: coarse) {
+    #miff-ag-overlay-scrollbar {
+      display: none !important;
+    }
+  }
+
+  #miff-ag-overlay-scrollbar .miff-ag-thumb-hit {
+    position: absolute !important;
+    top: 0;
+    right: 0 !important;
+    width: 15px !important;
+    min-height: 28px !important;
+    pointer-events: none !important;
+    cursor: default !important;
+    touch-action: none !important;
+    will-change: transform, height;
+  }
+
+  #miff-ag-overlay-scrollbar.is-scrollable .miff-ag-thumb-hit {
+    pointer-events: auto !important;
+  }
+
+  #miff-ag-overlay-scrollbar .miff-ag-thumb-pill {
+    position: absolute !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    right: 3px !important;
+    width: 5px !important;
+    border-radius: 9999px !important;
+    background-color: rgba(142, 146, 158, 0.38) !important;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12) !important;
+    transition:
+      width 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 180ms ease,
+      box-shadow 180ms ease !important;
+  }
+
+  #miff-ag-overlay-scrollbar.is-expanded .miff-ag-thumb-pill {
+    width: 10px !important;
+    background-color: rgba(154, 158, 170, 0.58) !important;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18) !important;
+  }
+
+  #miff-ag-overlay-scrollbar.is-dragging .miff-ag-thumb-pill {
+    width: 10px !important;
+    background-color: rgba(174, 178, 190, 0.74) !important;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.22) !important;
+  }
