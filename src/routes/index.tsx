@@ -25,12 +25,11 @@ export default function Page() {
           </a>
 
           <a
-            href="/Hasmler_Optimization.exe"
-            download
+            href="#downloads"
             className="hidden h-11 items-center gap-2 rounded-xl bg-[#f4f6f4] px-4 text-sm font-bold text-[#0a0c0d] transition hover:bg-[#b7ff3c] disabled:opacity-60 sm:flex"
           >
             <Download size={17} />
-            Скачать
+            Выбрать установку
           </a>
 
           <button
@@ -125,6 +124,63 @@ export default function Page() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="downloads" className="mx-auto max-w-[1440px] scroll-mt-24 px-5 pb-24 pt-12 sm:px-8 lg:px-10">
+        <div className="mb-7">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#b7ff3c]">Загрузки</p>
+          <h2 className="mt-3 font-[Space_Grotesk] text-4xl font-semibold tracking-[-0.05em] text-[#f2f4f2] sm:text-5xl">
+            Выбери платформу
+          </h2>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-2">
+          <article className="rounded-3xl border border-white/[0.09] bg-[#101412] p-6 sm:p-7">
+            <h3 className="font-[Space_Grotesk] text-2xl font-semibold">Оптимизация для ПК</h3>
+            <p className="my-4 leading-7 text-[#9fa7a2]">Приложение HASMLER для компьютера с Windows.</p>
+            <a
+              href="Hasmler_Optimization.exe"
+              download
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#b7ff3c] px-4 text-sm font-bold text-[#090b0c] transition hover:bg-[#d0ff83]"
+            >
+              <Download size={17} />
+              Скачать для ПК
+            </a>
+          </article>
+          <article className="rounded-3xl border border-white/[0.09] bg-[#101412] p-6 sm:p-7">
+            <h3 className="font-[Space_Grotesk] text-2xl font-semibold">Оптимизация для ТВ</h3>
+            <p className="my-4 leading-7 text-[#9fa7a2]">
+              Выбери сборку для Android TV. Каждый APK находится в отдельном AES-256 зашифрованном архиве.
+            </p>
+            <div className="grid gap-4">
+              {[
+                ["HASMLER TV", "Стандартная версия", "downloads/hasmler-tv-standard-aes256.zip"],
+                ["HASMLER TV Lite", "Облегчённая версия", "downloads/hasmler-tv-lite-aes256.zip"],
+                ["Плагины Lampa", "Отдельный зашифрованный архив", "downloads/lampa-plugins-aes256.zip"],
+              ].map(([title, description, href]) => (
+                <div key={title} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                  <div>
+                    <strong className="block">{title}</strong>
+                    <small className="mt-1 block text-[#7f8883]">{description}</small>
+                  </div>
+                  <a
+                    href={href}
+                    download
+                    className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#b7ff3c] px-4 text-sm font-bold text-[#090b0c] transition hover:bg-[#d0ff83]"
+                  >
+                    <Download size={16} />
+                    Скачать архив
+                  </a>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 border-l-2 border-[#b7ff3c] pl-3 text-sm leading-6 text-[#a9b0ac]">
+              Пароль нужен только для распаковки архива. После распаковки APK устанавливается обычным способом на ТВ;
+              пароль не защищает установщик Android. Для распаковки используйте архиватор с поддержкой AES-256.
+              Список плагинов содержит сторонние ссылки: добавляйте их только из источников, которым доверяете;
+              HTTP-соединение не шифруется.
+            </p>
+          </article>
         </div>
       </section>
 

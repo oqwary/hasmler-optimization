@@ -51,6 +51,21 @@
       .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.07); }
       .stat-value { font-family: "Space Grotesk", sans-serif; font-size: 24px; font-weight: 600; }
       .stat-label { margin-top: 4px; color: #7f8883; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+      .downloads { max-width: 1440px; margin: 0 auto; padding: 48px 40px 96px; scroll-margin-top: 100px; }
+      .downloads-head { margin-bottom: 28px; }
+      .downloads-kicker { color: #b7ff3c; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+      .downloads-title { margin: 12px 0 0; font: 600 clamp(32px,5vw,56px)/1 "Space Grotesk",sans-serif; letter-spacing: -.05em; }
+      .downloads-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+      .download-card { border: 1px solid rgba(255,255,255,.09); border-radius: 24px; background: #101412; padding: 28px; }
+      .download-card h3 { margin: 0; font: 600 25px/1.2 "Space Grotesk",sans-serif; }
+      .download-card p { color: #9fa7a2; line-height: 1.6; }
+      .download-action { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 0 16px; background: #b7ff3c; color: #090b0c; font-weight: 700; text-decoration: none; }
+      .download-action:hover { background: #d0ff83; }
+      .download-list { display: grid; gap: 12px; margin-top: 20px; }
+      .download-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 16px; }
+      .download-row strong { display: block; }
+      .download-row small { display: block; margin-top: 4px; color: #7f8883; }
+      .archive-note { margin-top: 22px; border-left: 2px solid #b7ff3c; padding-left: 14px; color: #a9b0ac; font-size: 13px; line-height: 1.6; }
       @media (max-width: 900px) {
         .header { inset: 12px 16px auto; }
         .hero { min-height: auto; padding: 128px 20px 48px; }
@@ -58,6 +73,9 @@
         .hero-inner { min-height: auto; grid-template-columns: 1fr; }
         h1 { font-size: clamp(52px, 16vw, 88px); }
         .panel-wrap { padding-bottom: 0; }
+        .downloads { padding: 36px 20px 72px; }
+        .downloads-grid { grid-template-columns: 1fr; }
+        .download-card { padding: 22px; }
       }
       @media (max-width: 520px) {
         .download { width: 44px; justify-content: center; padding: 0; }
@@ -70,7 +88,7 @@
       <header class="header">
         <div class="header-inner">
           <a class="brand" href="#"><span class="brand-mark">H</span><span>HASMLER<span class="brand-accent">/OPT</span></span></a>
-          <a class="download" href="Hasmler_Optimization.exe" download>↓ <span>Скачать</span></a>
+          <a class="download" href="#downloads">↓ <span>Выбрать установку</span></a>
         </div>
       </header>
       <section class="hero">
@@ -98,6 +116,38 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+      <section id="downloads" class="downloads" aria-labelledby="downloads-title">
+        <div class="downloads-head">
+          <div class="downloads-kicker">Загрузки</div>
+          <h2 id="downloads-title" class="downloads-title">Выбери платформу</h2>
+        </div>
+        <div class="downloads-grid">
+          <article class="download-card">
+            <h3>Оптимизация для ПК</h3>
+            <p>Приложение HASMLER для компьютера с Windows.</p>
+            <a class="download-action" href="Hasmler_Optimization.exe" download>↓ Скачать для ПК</a>
+          </article>
+          <article class="download-card">
+            <h3>Оптимизация для ТВ</h3>
+            <p>Выбери сборку для Android TV. Каждый APK находится в отдельном AES-256 зашифрованном архиве.</p>
+            <div class="download-list">
+              <div class="download-row">
+                <div><strong>HASMLER TV</strong><small>Стандартная версия</small></div>
+                <a class="download-action" href="downloads/hasmler-tv-standard-aes256.zip" download>Скачать архив</a>
+              </div>
+              <div class="download-row">
+                <div><strong>HASMLER TV Lite</strong><small>Облегчённая версия</small></div>
+                <a class="download-action" href="downloads/hasmler-tv-lite-aes256.zip" download>Скачать архив</a>
+              </div>
+              <div class="download-row">
+                <div><strong>Плагины Lampa</strong><small>Отдельный зашифрованный архив</small></div>
+                <a class="download-action" href="downloads/lampa-plugins-aes256.zip" download>Скачать архив</a>
+              </div>
+            </div>
+            <p class="archive-note">Пароль нужен только для распаковки архива. После распаковки APK устанавливается обычным способом на ТВ; пароль не защищает установщик Android. Для распаковки используйте архиватор с поддержкой AES-256. Список плагинов содержит сторонние ссылки: добавляйте их только из источников, которым доверяете; HTTP-соединение не шифруется.</p>
+          </article>
         </div>
       </section>
     </main>
