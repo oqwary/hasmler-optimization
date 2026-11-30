@@ -155,7 +155,7 @@ export default function Page() {
             <div className="grid gap-4">
               {[
                 ["HASMLER TV", "Стандартная версия", "downloads/hasmler-tv-standard-aes256.zip"],
-                ["HASMLER TV Lite", "Облегчённая версия", "downloads/hasmler-tv-lite-aes256.zip"],
+                ["Lampa для ТВ", "Приложение Lampa для Android TV", "downloads/hasmler-tv-lite-aes256.zip"],
                 ["Плагины Lampa", "Отдельный зашифрованный архив", "downloads/lampa-plugins-aes256.zip"],
               ].map(([title, description, href]) => (
                 <div key={title} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
