@@ -139,7 +139,7 @@ export default function Page() {
             <h3 className="font-[Space_Grotesk] text-2xl font-semibold">Оптимизация для ПК</h3>
             <p className="my-4 leading-7 text-[#9fa7a2]">Приложение HASMLER для компьютера с Windows.</p>
             <a
-              href="Hasmler_Optimization.exe"
+              href="downloads/hasmler-pc-aes256.zip"
               download
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#b7ff3c] px-4 text-sm font-bold text-[#090b0c] transition hover:bg-[#d0ff83]"
             >
